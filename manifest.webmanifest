@@ -1,0 +1,10 @@
+{
+  "name": "HockeyHunt",
+  "short_name": "HockeyHunt",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#00838f",
+  "description": "San Jose hockey scavenger hunt MVP",
+  "icons": []
+}

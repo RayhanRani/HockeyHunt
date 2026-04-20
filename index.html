@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HockeyHunt</title>
+    <meta name="theme-color" content="#00838f" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <h1>HockeyHunt</h1>
+        <p>Explore San Jose, collect pucks, unlock Sharks players.</p>
+        <div class="header-actions">
+          <button id="recenter-btn" class="action-btn">Recenter</button>
+          <button id="demo-start-btn" class="action-btn">Start Demo Walk</button>
+          <button id="demo-stop-btn" class="action-btn hidden">Pause Demo</button>
+          <button id="install-btn" class="action-btn hidden">Install App</button>
+          <button id="reset-btn" class="action-btn warn">Reset Progress</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <h2>Pucks</h2>
+          <div class="counts" id="puck-counts"></div>
+        </article>
+        <article class="stat-card">
+          <h2>Roster Progress</h2>
+          <p><span id="unlocked-count">0</span> / 6 unlocked</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="lineup-progress"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="status-panel">
+        <p id="status-message">Requesting location access...</p>
+      </section>
+
+      <main>
+        <section class="panel">
+          <div id="map"></div>
+        </section>
+
+        <section class="panel roster-panel">
+          <h2>Digital Binder</h2>
+          <div id="roster-grid" class="roster-grid"></div>
+        </section>
+
+        <section class="panel reward-panel hidden" id="reward-panel">
+          <h2>Reward Unlocked</h2>
+          <p>
+            You completed your starting lineup! Show this voucher QR at SAP
+            Center for meet-and-greet or discount redemption.
+          </p>
+          <canvas id="voucher-qr" class="voucher-qr"></canvas>
+          <div class="voucher-code" id="voucher-code"></div>
+        </section>
+
+        <section class="panel admin-panel">
+          <h2>Admin: Puck Zones</h2>
+          <p class="admin-note">Add and adjust live zones for events.</p>
+          <form id="zone-form" class="zone-form">
+            <input id="zone-name" placeholder="Location Name" required />
+            <input id="zone-lat" type="number" step="0.0001" placeholder="Latitude" required />
+            <input id="zone-lng" type="number" step="0.0001" placeholder="Longitude" required />
+            <select id="zone-rarity" required>
+              <option value="common">Common</option>
+              <option value="rare">Rare</option>
+              <option value="legendary">Legendary</option>
+            </select>
+            <button type="submit" class="action-btn">Add Zone</button>
+          </form>
+          <div id="zone-list" class="zone-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
